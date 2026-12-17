@@ -53,9 +53,28 @@ Commit juga isi `public/assets/webpack` dan `public/assets/vendors`. Server prod
 
 1. Arahkan document root domain ke folder `public/`.
 2. Pada `.env`: `CI_ENVIRONMENT = production`, `app.baseURL` berisi domain asli, `app.forceGlobalSecureRequests = true`, dan `cookie.secure = true`.
-3. Jalankan `composer install --no-dev --optimize-autoloader`, `php spark migrate`, `php spark db:seed SettingSeeder`, dan `php spark db:seed OrganizationSeeder`.
-4. Pastikan `writable/` dan `public/assets/contents/` bisa ditulis oleh web server.
+3. Pastikan `writable/` dan `public/assets/contents/` bisa ditulis oleh web server.
+4. Jalankan dari folder proyek:
+
+```bash
+composer install --no-dev --optimize-autoloader
+php spark migrate
+php spark db:seed SettingSeeder
+php spark db:seed OrganizationSeeder
+php spark account:admin
+```
+
 5. Sertakan `public/assets/contents/` dan database dalam backup rutin.
+
+Setiap kali memperbarui website, backup database dulu, ambil kode terbaru, lalu jalankan:
+
+```bash
+composer install --no-dev --optimize-autoloader
+php spark migrate
+php spark db:seed SettingSeeder
+```
+
+`--no-dev` melewati paket yang hanya dipakai untuk tes. Di server gunakan `composer install`, bukan `composer update`, supaya versi paketnya sama dengan `composer.lock`.
 
 `public/assets/contents/.htaccess` mencegah skrip dijalankan dari folder unggahan. Jika memakai Nginx, buat aturan yang sama di konfigurasi server.
 
