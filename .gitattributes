@@ -1,0 +1,7 @@
+* text=auto eol=lf
+public/assets/webpack/** -diff linguist-generated
+public/assets/vendors/** -diff linguist-vendored
+*.png binary
+*.jpg binary
+*.woff binary
+*.woff2 binary

@@ -1,0 +1,27 @@
+.login-page {
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  padding: 1.5rem;
+  background: $surface;
+}
+
+.login-card {
+  width: 100%;
+  max-width: 420px;
+  padding: clamp(1.5rem, 6vw, 2.5rem);
+  background: #fff;
+  border: 1px solid $border-color;
+  border-radius: $border-radius;
+
+  .login-logo {
+    display: block;
+    width: 220px;
+    margin: 0 auto 2rem;
+  }
+
+  h1 {
+    margin-bottom: 1.5rem;
+    font-size: 1.35rem;
+  }
+}

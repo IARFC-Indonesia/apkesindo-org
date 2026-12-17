@@ -1,0 +1,115 @@
+.hero {
+  display: flex;
+  align-items: center;
+  min-height: min(calc(100vh - 85px), 720px);
+  padding-block: 3rem 4rem;
+
+  h1 {
+    margin-bottom: 2rem;
+    font-size: clamp(2rem, 4.4vw, 3.1rem);
+    line-height: 1.2;
+  }
+
+  img {
+    width: 100%;
+    max-width: 480px;
+    max-height: 480px;
+    object-fit: contain;
+  }
+}
+
+.history {
+  .history-banner {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    border-radius: 3px 2.5rem 2.5rem 3px;
+  }
+
+  h2 {
+    margin-top: 1.75rem;
+    font-size: clamp(1.35rem, 2.4vw, 1.65rem);
+    line-height: 1.35;
+  }
+
+  @include media-breakpoint-up(lg) {
+    .history-intro {
+      position: sticky;
+      top: 7.5rem;
+    }
+  }
+
+  @include media-breakpoint-down(lg) {
+    .history-banner {
+      aspect-ratio: 16 / 6;
+    }
+  }
+}
+
+.timeline {
+  padding: 0;
+  margin: 0;
+  list-style: none;
+
+  li {
+    position: relative;
+    padding: 0 0 2.5rem 2.25rem;
+    border-left: 2px solid rgba($green, 0.22);
+
+    &:last-child {
+      padding-bottom: 0;
+      border-left-color: transparent;
+    }
+
+    // Penanda belah ketupat mengikuti bentuk logo.
+    &::before {
+      content: '';
+      position: absolute;
+      top: 0.45rem;
+      left: -8px;
+      width: 14px;
+      height: 14px;
+      background: $green;
+      border-radius: 2px;
+      transform: rotate(45deg);
+    }
+  }
+
+  h3 {
+    margin-bottom: 0.6rem;
+    font-size: 1.25rem;
+    font-variant-numeric: tabular-nums;
+  }
+
+  p {
+    max-width: 68ch;
+  }
+
+  p:last-child {
+    margin-bottom: 0;
+  }
+}
+
+.hadith {
+  h2 {
+    font-size: clamp(1.35rem, 2.4vw, 1.65rem);
+    line-height: 1.35;
+  }
+
+  .hadith-card {
+    padding: clamp(1.5rem, 4vw, 2.75rem);
+    background: #fff;
+  }
+
+  blockquote {
+    margin-bottom: 1.5rem;
+    font-size: 1.1rem;
+    line-height: 1.7;
+    color: $ink;
+  }
+
+  .hadith-source {
+    margin: 0;
+    font-size: 0.9rem;
+  }
+}

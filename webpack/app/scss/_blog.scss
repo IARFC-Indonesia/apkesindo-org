@@ -1,0 +1,135 @@
+.category-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 2.5rem;
+
+  a {
+    padding: 0.4rem 1rem;
+    background: #fff;
+    border: 1px solid $border-color;
+    border-radius: 3px 50rem 50rem 3px;
+    text-decoration: none;
+
+    &:hover {
+      border-color: $green-light;
+    }
+
+    &.active {
+      color: #fff;
+      background: $green;
+      border-color: $green;
+    }
+  }
+}
+
+.blog-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: #fff;
+  border: 1px solid $border-color;
+  transition: border-color 0.2s;
+
+  &:hover {
+    border-color: $green-light;
+  }
+
+  .blog-card-image {
+    aspect-ratio: 16 / 9;
+    width: 100%;
+    object-fit: cover;
+
+    // Postingan tanpa thumbnail memakai logo.
+    &.is-placeholder {
+      padding: 1.5rem;
+      object-fit: contain;
+      background: $surface;
+    }
+  }
+
+  .blog-card-body {
+    padding: 1.5rem;
+  }
+
+  h2,
+  h3 {
+    margin-block: 0.5rem 0.75rem;
+    font-size: 1.15rem;
+    line-height: 1.4;
+  }
+
+  a {
+    color: $ink;
+    text-decoration: none;
+  }
+
+  p {
+    margin: 0;
+    font-size: 0.95rem;
+  }
+}
+
+.blog-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+  font-size: 0.875rem;
+}
+
+.article {
+  max-width: 760px;
+  margin-inline: auto;
+
+  h1 {
+    margin-block: 1rem;
+    font-size: clamp(1.75rem, 4vw, 2.5rem);
+    line-height: 1.25;
+  }
+
+  .article-image {
+    width: 100%;
+    margin-block: 2rem;
+  }
+}
+
+.article-content {
+  overflow-wrap: break-word;
+
+  h2,
+  h3,
+  h4 {
+    margin-block: 2rem 0.75rem;
+  }
+
+  h2 {
+    font-size: 1.5rem;
+  }
+
+  h3 {
+    font-size: 1.25rem;
+  }
+
+  img {
+    max-width: 100%;
+    height: auto;
+  }
+
+  .table {
+    overflow-x: auto;
+  }
+
+  .media-frame {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border: 0;
+  }
+}
+
+.empty-state {
+  padding: 4rem 1.5rem;
+  text-align: center;
+  background: #fff;
+  border: 1px solid $border-color;
+}

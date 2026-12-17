@@ -1,0 +1,25 @@
+// Font disimpan di server sendiri, hanya huruf Latin.
+$font-files: (
+  ('Montserrat Alternates', 600, 'montserrat-alternates'),
+  ('Roboto', 400, 'roboto'),
+  ('Roboto', 500, 'roboto'),
+  ('Roboto', 700, 'roboto')
+);
+
+@each $family, $weight, $package in $font-files {
+  @font-face {
+    font-family: $family;
+    font-weight: $weight;
+    font-style: normal;
+    font-display: swap;
+    src: url('~@fontsource/#{$package}/files/#{$package}-latin-#{$weight}-normal.woff2') format('woff2');
+  }
+}
+
+@font-face {
+  font-family: 'Roboto';
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+  src: url('~@fontsource/roboto/files/roboto-latin-400-italic.woff2') format('woff2');
+}

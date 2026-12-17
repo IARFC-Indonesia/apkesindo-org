@@ -1,0 +1,200 @@
+.panel {
+  background: #fff;
+  border: 1px solid $border-color;
+  border-radius: $border-radius;
+
+  .panel-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 1rem 1.25rem;
+    border-bottom: 1px solid $border-color;
+
+    h2 {
+      margin: 0;
+      font-size: 1.05rem;
+      font-weight: 500;
+    }
+  }
+
+  .panel-body {
+    padding: 1.25rem;
+  }
+
+  .panel-footer {
+    padding: 0.75rem 1.25rem;
+    border-top: 1px solid $border-color;
+  }
+
+  // Teks tersembunyi di dalam tabel tidak boleh melebarkan halaman di ponsel.
+  .table-responsive {
+    position: relative;
+  }
+
+  .table {
+    --bs-table-bg: transparent;
+    margin: 0;
+    vertical-align: middle;
+
+    th {
+      font-weight: 500;
+      color: $body-color;
+      white-space: nowrap;
+    }
+
+    td,
+    th {
+      padding: 0.75rem;
+
+      &:first-child {
+        padding-left: 1.25rem;
+      }
+
+      &:last-child {
+        padding-right: 1.25rem;
+      }
+    }
+
+    tr:last-child td {
+      border-bottom: 0;
+    }
+  }
+
+  .pagination {
+    margin: 0;
+  }
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  margin-bottom: 1.5rem;
+
+  a {
+    padding: 1.1rem 1.25rem;
+    color: inherit;
+    text-decoration: none;
+
+    &:hover {
+      background: $surface;
+    }
+  }
+
+  strong {
+    display: block;
+    font-size: 1.75rem;
+    font-weight: 500;
+    line-height: 1.2;
+    color: $ink;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  white-space: nowrap;
+
+  &::before {
+    content: '';
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #a3a79b;
+  }
+
+  &.is-published::before {
+    background: $green-light;
+  }
+
+  &.is-scheduled::before {
+    background: #d08700;
+  }
+}
+
+.row-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.35rem;
+}
+
+.cell-title {
+  min-width: 220px;
+
+  a {
+    font-weight: 500;
+    color: $ink;
+    text-decoration: none;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+}
+
+.avatar {
+  width: 40px;
+  height: 40px;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+.empty-state {
+  padding: 3rem 1.5rem;
+  text-align: center;
+}
+
+.image-preview {
+  display: grid;
+  place-items: center;
+  height: 150px;
+  margin-bottom: 0.75rem;
+  padding: 0.75rem;
+  background: $surface;
+  border: 1px dashed $input-border-color;
+  border-radius: $border-radius;
+
+  img {
+    max-width: 100%;
+    max-height: 124px;
+    object-fit: contain;
+  }
+
+  &.is-photo {
+    width: 120px;
+    height: 120px;
+    padding: 0;
+    border: 0;
+
+    img {
+      width: 120px;
+      height: 120px;
+      object-fit: cover;
+      border-radius: 50%;
+    }
+  }
+}
+
+.save-bar {
+  position: sticky;
+  bottom: 0;
+  z-index: $zindex-sticky - 1;
+  display: flex;
+  gap: 0.5rem;
+  justify-content: flex-end;
+  padding-block: 1rem;
+  background: $surface;
+}
+
+.ck-editor__editable_inline {
+  min-height: 420px;
+}
+
+// CKEditor harus berada di bawah header dan dialog.
+.ck-body-wrapper {
+  position: relative;
+  z-index: $zindex-fixed;
+}

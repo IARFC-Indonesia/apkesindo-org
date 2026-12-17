@@ -1,0 +1,162 @@
+html {
+  scroll-padding-top: 6rem;
+}
+
+h1,
+h2,
+h3 {
+  font-family: $font-display;
+  font-weight: 600;
+  text-wrap: balance;
+}
+
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  z-index: 1100;
+  padding: 0.5rem 1rem;
+  background: #fff;
+
+  &:focus {
+    top: 1rem;
+  }
+}
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: $zindex-sticky;
+  background: #fff;
+  border-bottom: 1px solid $border-color;
+
+  .navbar {
+    --bs-navbar-nav-link-padding-x: 1rem;
+    --bs-navbar-color: #{$green};
+    --bs-navbar-hover-color: #{$green-light};
+    --bs-navbar-active-color: #{$green};
+    --bs-navbar-toggler-border-color: transparent;
+    padding-block: 0.75rem;
+  }
+
+  .site-logo {
+    width: auto;
+    height: 60px;
+    max-width: 240px;
+    object-fit: contain;
+    object-position: left;
+  }
+
+  .nav-link.active {
+    font-weight: 500;
+  }
+
+  @include media-breakpoint-up(lg) {
+    .nav-link {
+      position: relative;
+
+      &::after {
+        content: '';
+        position: absolute;
+        inset: auto var(--bs-navbar-nav-link-padding-x) 0.2rem;
+        height: 2px;
+        background: currentcolor;
+        transform: scaleX(0);
+        transform-origin: left;
+        transition: transform 0.2s;
+      }
+
+      &:hover::after,
+      &.active::after {
+        transform: scaleX(1);
+      }
+    }
+  }
+
+  @include media-breakpoint-down(sm) {
+    .site-logo {
+      height: 46px;
+    }
+  }
+}
+
+.section {
+  padding-block: clamp(3.5rem, 8vw, 6.5rem);
+}
+
+.section-muted {
+  background: $surface;
+}
+
+.page-title {
+  padding-block: clamp(3rem, 7vw, 5.5rem);
+
+  h1 {
+    margin: 0;
+    font-size: clamp(2rem, 4.5vw, 2.75rem);
+  }
+
+  // Garis pendek di bawah judul, sama seperti situs lama.
+  h1::after {
+    content: '';
+    display: block;
+    width: 56px;
+    height: 5px;
+    margin-top: 1.75rem;
+    background: $ink;
+  }
+
+  p {
+    max-width: 60ch;
+    margin: 1.5rem 0 0;
+  }
+}
+
+.site-footer {
+  padding-block: 3.5rem 1.5rem;
+  background: $surface;
+  border-top: 1px solid $border-color;
+
+  h2 {
+    margin-bottom: 1rem;
+    font-size: 1rem;
+  }
+
+  a {
+    color: $body-color;
+    text-decoration: none;
+
+    &:hover {
+      color: $green-light;
+      text-decoration: underline;
+    }
+  }
+
+  ul {
+    display: grid;
+    gap: 0.5rem;
+    padding: 0;
+    margin: 0;
+    list-style: none;
+  }
+
+  .bi {
+    margin-right: 0.5rem;
+    color: $green;
+  }
+
+  .footer-logo {
+    width: auto;
+    height: 64px;
+    max-width: 100%;
+    object-fit: contain;
+    object-position: left;
+  }
+}
+
+.footer-bottom {
+  padding-top: 1.5rem;
+  margin-top: 3rem;
+  border-top: 1px solid $border-color;
+  font-size: 0.875rem;
+}

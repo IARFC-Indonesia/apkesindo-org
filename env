@@ -1,0 +1,17 @@
+# Salin file ini menjadi .env lalu sesuaikan isinya. File .env tidak ikut di-push.
+
+# development atau production
+CI_ENVIRONMENT = development
+
+# Diakhiri garis miring
+app.baseURL = 'http://localhost:8080/'
+
+# Aktifkan keduanya di production (HTTPS)
+app.forceGlobalSecureRequests = false
+cookie.secure = false
+
+database.default.hostname = 127.0.0.1
+database.default.port = 3306
+database.default.database = apkesindo
+database.default.username =
+database.default.password =

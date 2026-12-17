@@ -1,0 +1,15 @@
+// Isi postingan memakai font dan warna website, bukan bawaan CKEditor.
+.ck-content {
+  --ck-content-font-family: #{$font-family-sans-serif};
+  --ck-content-font-color: #{$body-color};
+  --ck-content-font-size: 1.075rem;
+  --ck-content-line-height: 1.75;
+
+  h2,
+  h3,
+  h4 {
+    font-family: $font-display;
+    font-weight: 600;
+    color: $ink;
+  }
+}

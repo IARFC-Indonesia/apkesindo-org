@@ -1,0 +1,36 @@
+// Tombol khas situs lama: sisi kiri nyaris siku, sisi kanan membulat penuh.
+.btn-arrow {
+  --bs-btn-color: #fff;
+  --bs-btn-bg: #{$green};
+  --bs-btn-border-color: #{$green};
+  --bs-btn-hover-color: #fff;
+  --bs-btn-hover-bg: #{$green-light};
+  --bs-btn-hover-border-color: #{$green-light};
+  --bs-btn-active-color: #fff;
+  --bs-btn-active-bg: #{$green-light};
+  --bs-btn-active-border-color: #{$green-light};
+  --bs-btn-padding-x: 1.5rem;
+  --bs-btn-padding-y: 0.7rem;
+  --bs-btn-font-weight: 500;
+
+  display: inline-flex;
+  align-items: center;
+  gap: 0.9rem;
+  border-radius: 3px 50rem 50rem 3px;
+
+  .bi {
+    transition: transform 0.2s;
+  }
+
+  &:hover .bi {
+    transform: translateX(3px);
+  }
+}
+
+.btn-toggle-password {
+  --bs-btn-color: #{$ink-soft};
+  --bs-btn-border-color: #{$input-border-color};
+  --bs-btn-hover-color: #{$green};
+  --bs-btn-hover-border-color: #{$input-border-color};
+  --bs-btn-active-border-color: #{$input-border-color};
+}
